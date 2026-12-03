@@ -12,8 +12,8 @@ log_start 'setting up Git'
 config_path="$(xdg_config)"/git
 mkdir -p "$config_path"
 
-log 'symlinking attributes'
-_ln "$script_dir"/../config/git/attributes "$config_path"/attributes
+log 'symlinking attributes and ignore'
+_ln "$script_dir"/../config/git/{attributes,ignore} "$config_path"
 
 # If gitconfig does not exist already, create one
 if ! [ -e "$config_path"/config ]; then

@@ -59,6 +59,7 @@ log_start 'running programming language setup scripts'
 log_end
 
 log_start 'running user environment setup scripts'
+"$script_dir"/worktrunk
 "$script_dir"/bat
 "$script_dir"/claude-code
 "$script_dir"/codex

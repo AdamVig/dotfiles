@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+# shellcheck source=./lib/helpers
+source "${BASH_SOURCE[0]%/*}/helpers"
+
+log() {
+	log_with_component worktrunk "$@"
+}
+
+log_start 'configuring Worktrunk'
+
+config_file="$(xdg_config)/worktrunk/config.toml"
+path_template='{{ repo_path }}/.worktrees/{{ branch | sanitize }}'
+mkdir -p "${config_file%/*}"
+if [ ! -s "$config_file" ]; then
+	printf 'worktree-path = "%s"\n' "$path_template" >"$config_file"
+else
+	current_template="$(yq --input-format toml --output-format yaml '."worktree-path"' "$config_file")"
+	if [ "$current_template" != "$path_template" ]; then
+		WORKTRUNK_PATH_TEMPLATE="$path_template" yq --input-format toml --output-format toml --inplace \
+			'."worktree-path" = strenv(WORKTRUNK_PATH_TEMPLATE)' "$(realpath "$config_file")"
+	fi
+fi
+
+log_end

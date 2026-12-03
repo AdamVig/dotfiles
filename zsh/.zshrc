@@ -59,6 +59,10 @@ if command -v fnm >/dev/null && [[ "$PATH" != *"fnm"* ]]; then
 	eval "$(fnm env --shell=zsh --use-on-cd --version-file-strategy=recursive)"
 fi
 
+if (( $+commands[wt] )); then
+	eval "$(command wt config shell init zsh)"
+fi
+
 # macOS empties the launchd ssh-agent at login and won't reload Keychain keys, so
 # commit signing would prompt every time; repopulate the agent when it's empty.
 if [[ "$OSTYPE" == darwin* ]] && ! ssh-add -l &>/dev/null; then

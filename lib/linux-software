@@ -214,6 +214,14 @@ cleanup_paths+=("$uv_extracted_tmp")
 install "$uv_extracted_tmp"/{uv,uvx} "$HOME"/.local/bin
 log_end
 
+log_start 'installing Worktrunk'
+worktrunk_url="$(get_release_url 'max-sixty/worktrunk' "worktrunk-$HOSTTYPE-unknown-linux-musl.tar.xz")"
+worktrunk_tmp="$(download_to_tmp "$worktrunk_url" '.tar.xz')"
+worktrunk_extracted_tmp="$(extract_tarball_to_tmp "$worktrunk_tmp" --strip-components 1)"
+cleanup_paths+=("$worktrunk_extracted_tmp")
+install "$worktrunk_extracted_tmp"/wt "$HOME"/.local/bin
+log_end
+
 log_start 'installing yt-dlp'
 install_binary_from_github_release 'yt-dlp' 'yt-dlp/yt-dlp' '_linux'
 log_end

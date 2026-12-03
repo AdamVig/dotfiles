@@ -30,4 +30,14 @@ mkdir -p "$HOME"/.agents/skills
 _ln "$script_dir"/../config/skills/* "$HOME"/.agents/skills
 log_end
 
+if command -v wt >/dev/null && command -v codex >/dev/null; then
+	log_start 'installing Worktrunk plugins'
+	if ! codex plugin marketplace add max-sixty/worktrunk ||
+		! codex plugin add worktrunk@worktrunk ||
+		! codex plugin add worktrunk-markers@worktrunk; then
+		warn 'failed to set up Worktrunk plugins'
+	fi
+	log_end
+fi
+
 log_end

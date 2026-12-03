@@ -101,4 +101,12 @@ mkdir -p "$claude_config_dir"/skills
 _ln "$script_dir"/../config/skills/* "$claude_config_dir"/skills
 log_end
 
+if command -v wt >/dev/null && command -v claude >/dev/null; then
+	log_start 'installing Worktrunk plugin'
+	if ! claude plugin install worktrunk --marketplace max-sixty/worktrunk; then
+		warn 'failed to install Worktrunk plugin'
+	fi
+	log_end
+fi
+
 log_end

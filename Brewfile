@@ -35,6 +35,7 @@ brew "pandoc"
 brew "tig" # Visual Git client
 brew "unzip"
 brew "switchaudio-osx" # Audio output switcher
+brew "worktrunk" # Git worktree manager
 brew "yq" # YAML processor
 brew "yt-dlp" # Media downloader
 
