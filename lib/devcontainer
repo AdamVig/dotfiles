@@ -21,14 +21,10 @@ log_start 'setting up devcontainer'
 
 case "$HOSTTYPE" in
 x86_64)
-	copilot_arch=x64
-	gnu_arch=x86_64 # codex
 	kitty_arch=x86_64
 	deb_arch=amd64 # also git-who, yq
 	;;
 aarch64)
-	copilot_arch=arm64
-	gnu_arch=aarch64
 	kitty_arch=arm64
 	deb_arch=arm64
 	;;
@@ -38,16 +34,12 @@ aarch64)
 esac
 
 log_start 'downloading all packages in parallel'
-copilot_tarball="$(mktemp --suffix=.tar.gz)"
-codex_zst="$(mktemp --suffix=.zst)"
 kitty_tarball="$(mktemp --suffix=.txz)"
 git_who_tarball="$(mktemp --suffix=.tar.gz)"
 yq_bin_file="$(mktemp)"
-cleanup_paths+=("$copilot_tarball" "$codex_zst" "$kitty_tarball" "$git_who_tarball" "$yq_bin_file")
+cleanup_paths+=("$kitty_tarball" "$git_who_tarball" "$yq_bin_file")
 
 declare -A downloads=(
-	["$(get_release_url 'github/copilot-cli' "copilot-linux-${copilot_arch}.tar.gz")"]="$copilot_tarball"
-	["$(get_release_url 'openai/codex' "codex-${gnu_arch}-unknown-linux-musl.zst")"]="$codex_zst"
 	["$(get_release_url 'kovidgoyal/kitty' "${kitty_arch}.txz")"]="$kitty_tarball"
 	["$(get_release_url 'sinclairtarget/git-who' "_linux_${deb_arch}.tar.gz")"]="$git_who_tarball"
 	["$(get_release_url 'mikefarah/yq' "linux_${deb_arch}")"]="$yq_bin_file"
@@ -78,11 +70,6 @@ if command -v apt-get >/dev/null; then
 	request_sudo chown _apt:root "$bat_deb" "$delta_deb" "$glow_deb"
 fi
 
-copilot_bin_file="$(mktemp)"
-codex_bin_file="$(mktemp)"
-cleanup_paths+=("$copilot_bin_file" "$codex_bin_file")
-tar --extract --gzip --file "$copilot_tarball" --to-stdout >"$copilot_bin_file"
-unzstd --stdout "$codex_zst" >"$codex_bin_file"
 log_end
 
 if command -v apt-get >/dev/null; then
@@ -119,18 +106,6 @@ if command -v apt-get >/dev/null; then
 	_ln /usr/bin/fdfind "$HOME"/.local/bin/fd
 	log_end
 fi
-
-log_start 'installing Copilot'
-if ! install --mode='u=rwx,go=rx' "$copilot_bin_file" "$HOME"/.local/bin/copilot; then
-	fatal 'failed to install copilot'
-fi
-log_end
-
-log_start 'installing Codex'
-if ! install --mode='u=rwx,go=rx' "$codex_bin_file" "$HOME"/.local/bin/codex; then
-	fatal 'failed to install codex'
-fi
-log_end
 
 log_start 'installing yq'
 if ! install --mode='u=rwx,go=rx' "$yq_bin_file" "$HOME"/.local/bin/yq; then

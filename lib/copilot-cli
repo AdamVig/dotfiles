@@ -36,19 +36,8 @@ jq --argjson existing "$existing_mcp" \
 	>"$mcp_config_path"
 log_end
 
-log_start 'seeding local copilot-instructions.md'
-instructions_path="$copilot_home"/copilot-instructions.md
-if ! [[ -f $instructions_path ]]; then
-	cp "$script_dir"/../config/AGENTS.md-template.md "$instructions_path"
-
-	if is_devcontainer; then
-		echo $'\n''You are running inside a Dev Container.' >>"$instructions_path"
-	fi
-
-	log "seeded $instructions_path"
-else
-	log "$instructions_path already exists, skipping seed"
-fi
+log_start 'linking copilot-instructions.md'
+_ln "$script_dir"/../config/global-agent-instructions.md "$copilot_home"/copilot-instructions.md
 log_end
 
 log_start 'linking skills'
