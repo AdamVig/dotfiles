@@ -15,14 +15,6 @@ if ! is_macos; then
 
 	claude_local_bin="$HOME/.local/bin/claude"
 
-	# Clean up installs made by Anthropic's official install script
-	claude_versions_dir="$(xdg_data)/claude/versions"
-	if [ -L "$claude_local_bin" ] || [ -d "$claude_versions_dir" ]; then
-		rm -f "$claude_local_bin"
-		rm -rf "$claude_versions_dir"
-		log "removed legacy versioned install at $claude_versions_dir"
-	fi
-
 	claude_download_base_url='https://downloads.claude.ai/claude-code-releases'
 	if ! claude_version="$(_curl "$claude_download_base_url"/latest)"; then
 		fatal 'failed to check the latest Claude Code version'
