@@ -3,6 +3,7 @@
 # Shell command approval allow rules live in `rules/*.rules`.
 
 approval_policy = "on-request"
+approvals_reviewer = "auto_review"
 check_for_update_on_startup = false
 sandbox_mode = "workspace-write"
 model = "gpt-5.3-codex"
