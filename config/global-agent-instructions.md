@@ -26,6 +26,8 @@ If you can't figure out how to use these commands, you can fall back to the orig
 ## Git
 My git sets `rebase.abbreviateCommands = true` and `core.commentChar = %`, so rebase-todo verbs are `p`/`r`/`f` and comment lines start with `%`. When scripting a rebase, match those forms — the long verbs (`pick`/`reword`) silently no-op, leaving hashes unchanged.
 
+Use Worktrunk (`wt`) for every worktree operation, never raw `git worktree`: `wt switch --create <branch>` to create, `wt switch <branch>` to enter, `wt list` to inspect, `wt remove <branch>` to clean up. When I ask you to spawn parallel worktrees, use the agent handoff pattern from the worktrunk skill.
+
 I often use `gh stack --help` to stack pull requests (I may refer to this as `gs`, a shell alias not available to you).
 
 ## Code comments
