@@ -78,6 +78,7 @@ add_repository 'nextdns' 'https://repo.nextdns.io/nextdns.gpg' 'https://repo.nex
 add_repository 'microsoft-edge' 'https://packages.microsoft.com/keys/microsoft.asc' 'https://packages.microsoft.com/repos/edge stable main'
 add_repository 'lefthook' 'https://dl.cloudsmith.io/public/evilmartians/lefthook/gpg.A05F5DDE3A0BB1D2.key' "https://dl.cloudsmith.io/public/evilmartians/lefthook/deb/ubuntu ${codename} main"
 add_repository 'opentofu' 'https://packages.opentofu.org/opentofu/tofu/gpgkey' 'https://packages.opentofu.org/opentofu/tofu/any/ any main'
+add_repository 'qgis' 'https://download.qgis.org/downloads/qgis-archive-keyring.gpg' "https://qgis.org/ubuntu ${codename} main"
 log_end
 
 if command -v nala >/dev/null; then
@@ -212,6 +213,7 @@ declare -a packages=(
 	microsoft-edge-stable
 	mpv # Media player
 	naps2
+	qgis # GIS desktop application, pulls in python3-qgis (PyQGIS)
 	signal-desktop
 	slack-desktop
 	spotify-client
