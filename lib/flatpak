@@ -41,6 +41,10 @@ log_start 'installing Bitwarden Desktop'
 flatpak install flathub com.bitwarden.desktop
 log_end
 
+log_start 'installing LibreCAD'
+flatpak install --assumeyes --noninteractive --or-update org.librecad.librecad
+log_end
+
 log_start 'removing no-longer-needed packages'
 flatpak uninstall --assumeyes --noninteractive com.github.wwmm.easyeffects rocks.koreader.KOReader >/dev/null || true
 log_end
