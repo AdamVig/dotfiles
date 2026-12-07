@@ -145,6 +145,7 @@ declare -a packages=(
 	age            # Encryption tool
 	firejail       # Sandbox used by appimaged
 	fzf            # Fuzzy finder
+	gdal-bin       # Geospatial data conversion CLI (gdalinfo, ogr2ogr, ...)
 	gh             # GitHub CLI
 	graphviz       # Graph visualization tool
 	hunspell       # Spell checker used by Emacs
