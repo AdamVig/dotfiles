@@ -49,10 +49,27 @@ _ln "$script_dir"/../config/bat "$config_dir"/bat/config
 mkdir -p "$config_dir"/glow
 _ln "$script_dir"/../config/glow.yml "$config_dir"/glow/glow.yml
 
-if ! [ -d "$config_dir"/docker ]; then
-	log 'creating Docker configuration directory'
-	mkdir -p "$config_dir"/docker
+# Docker has no XDG support; .profile redirects it on Linux, and macOS keeps ~/.docker so contexts and auth stay put
+docker_config_dir="${DOCKER_CONFIG:-$HOME/.docker}"
+
+log_start 'configuring Docker CLI'
+mkdir -p "$docker_config_dir"
+docker_config_path="$docker_config_dir"/config.json
+
+if ! [ -f "$docker_config_path" ]; then
+	log 'creating empty config.json'
+	echo '{}' >"$docker_config_path"
 fi
+
+# Merged rather than symlinked: config.json holds registry auth and Docker rewrites it (replacing a symlink)
+log "merging defaults into \"$docker_config_path\""
+docker_config_tmp_path="$(mktemp "$docker_config_path".XXXXXX)"
+if ! jq --slurp '.[0] * .[1]' "$docker_config_path" "$script_dir"/../config/docker-config.json >"$docker_config_tmp_path"; then
+	rm -f "$docker_config_tmp_path"
+	fatal "failed to merge defaults into \"$docker_config_path\""
+fi
+mv "$docker_config_tmp_path" "$docker_config_path"
+log_end
 
 cp "$script_dir"/../config/kdiff3rc "$config_dir"/kdiff3rc
 
