@@ -28,7 +28,9 @@ My git sets `rebase.abbreviateCommands = true` and `core.commentChar = %`, so re
 
 Use Worktrunk (`wt`) for every worktree operation, never raw `git worktree`: `wt switch --create <branch>` to create, `wt switch <branch>` to enter, `wt list` to inspect, `wt remove <branch>` to clean up. When I ask you to spawn parallel worktrees, use the agent handoff pattern from the worktrunk skill.
 
+## GitHub
 I often use `gh stack --help` to stack pull requests (I may refer to this as `gs`, a shell alias not available to you).
+Use `gh review-comments --help` to efficiently interact with code reviews on GitHub pull requests, especially those from Copilot.
 
 ## Code comments
 Write for the future reader, not the reviewer. Comments explain durable *why*; rot-prone justification goes in the commit message. One line where possible (≤120 chars).
