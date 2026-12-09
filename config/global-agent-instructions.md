@@ -20,6 +20,8 @@ When running terminal commands, prefer the following commands over the default o
 - `rg` instead of `grep`
 If you can't figure out how to use these commands, you can fall back to the original commands.
 
+On macOS, GNU coreutils and GNU sed come first on PATH: sed -i takes no '' argument, and we can write modern Bash.
+
 ## Research
 - Use native web tools first; on bot blocks, try `curl` or `curl-impersonate`, then ask me to fetch the page or allow CDP access. Read primary sources rather than inferring from search snippets.
 

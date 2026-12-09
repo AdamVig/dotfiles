@@ -181,6 +181,9 @@ export CARGO_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"/cargo
 # Add cargo directory to PATH
 append_path "$CARGO_HOME/bin"
 
+# Have Claude use Bash instead of Zsh to avoid word splitting confusion
+CLAUDE_CODE_SHELL="$(command -v bash)" || true
+
 if ! [[ -v VSCODE_REMOTE_CONTAINERS_SESSION || -v REMOTE_CONTAINERS || -v IN_DEV_CONTAINER ]]; then
 	# Prevent Codex from storing data in home directory (except in Dev Container, where we use the default path)
 	export CODEX_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"/codex
