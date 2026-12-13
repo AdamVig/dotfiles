@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+
+# shellcheck source=./lib/helpers
+source "${BASH_SOURCE[0]%/*}/helpers"
+
+log() {
+	log_with_component paseo "$@"
+}
+
+paseo_cli="$HOME"/.local/bin/paseo
+
+log_start 'configuring Paseo'
+
+if ! [ -x "$paseo_cli" ]; then
+	warn_and_bail 'Paseo is not installed; skipping configuration'
+fi
+
+# Succeeds when the daemon's config file has a value at the path, so the CLI's own writes are never overwritten.
+# $1: config path
+paseo_config_is_set() {
+	"$paseo_cli" daemon config get "$1" --json | jq --exit-status .set >/dev/null
+}
+
+# $@: config path, value (parsed as JSON), and optional flags
+paseo_config_set() {
+	"$paseo_cli" daemon config set "$@" >/dev/null
+}
+
+if is_laptop; then
+	# Clients reach the desktop's daemon over its relay, so there is nothing to configure here
+	log 'client: in Paseo, add a host with the pairing link from "paseo daemon pair" on the desktop'
+	log_end
+	exit
+fi
+
+# The daemon starts with the app, and the relay is only reachable while the daemon runs
+mkdir -p "$(xdg_config)"/autostart
+_ln /usr/share/applications/Paseo.desktop "$(xdg_config)"/autostart/Paseo.desktop
+
+daemon_changed=false
+
+if ! paseo_config_is_set daemon.relay.endpoint; then
+	log_start 'configuring relay'
+	read -r -p "$(make_prompt 'relay address (host:port):')" relay_address
+	[ -n "$relay_address" ] || warn_and_bail 'no relay address provided, skipping relay setup'
+	paseo_config_set daemon.relay.endpoint "$relay_address" --string
+	paseo_config_set daemon.relay.publicEndpoint "$relay_address" --string
+	# Paseo only assumes TLS for its own relay
+	paseo_config_set daemon.relay.useTls true
+	# Enabled here rather than on its own so a later manual opt-out isn't undone
+	paseo_config_set daemon.relay.enabled true
+	daemon_changed=true
+	log_end
+fi
+
+if ! paseo_config_is_set daemon.auth; then
+	log_start 'setting daemon password'
+	if [ -t 0 ]; then
+		"$paseo_cli" daemon set-password
+		daemon_changed=true
+	else
+		warn 'no terminal to read a password; run "paseo daemon set-password"'
+	fi
+	log_end
+fi
+
+if [ "$daemon_changed" = true ]; then
+	# Restarting here would kill any agent session running this script
+	log 'run "paseo daemon restart" to apply, then "paseo daemon pair" to pair clients'
+fi
+
+log_end

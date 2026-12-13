@@ -295,6 +295,8 @@ profile joplin "/opt/Joplin/joplin" flags=(unconfined) {
 		--output "$paseo_tmp/paseo.deb"
 	chmod 755 "$paseo_tmp"
 	request_sudo apt-get install --yes "$paseo_tmp/paseo.deb"
+	# The package doesn't put the CLI on PATH
+	_ln /opt/Paseo/resources/bin/paseo "$HOME"/.local/bin/paseo
 	log_end
 
 	log_start 'installing SOPS'
