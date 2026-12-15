@@ -7,7 +7,6 @@ approvals_reviewer = "auto_review"
 check_for_update_on_startup = false
 sandbox_mode = "workspace-write"
 model_reasoning_effort = "medium"
-notify = ["$HOME/.local/bin/codex-notify"]
 
 [mcp_servers.context7]
 args = ["-y", "@upstash/context7-mcp"]
