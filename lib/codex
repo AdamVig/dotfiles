@@ -25,6 +25,15 @@ _ln "$script_dir"/../config/global-agent-instructions.md "$codex_home"/AGENTS.md
 mkdir -p "$codex_home"/rules
 _ln "$script_dir"/../config/codex/rules/custom.rules "$codex_home"/rules/custom.rules
 
+# macOS GUI apps (e.g. Orca) don't read .profile, so they look for Codex in ~/.codex
+if is_macos && [ "$codex_home" != "$HOME"/.codex ]; then
+	if [ -e "$HOME"/.codex ] && ! [ -L "$HOME"/.codex ]; then
+		warn "not linking ~/.codex to $codex_home because ~/.codex already exists"
+	else
+		ln -sfn "$codex_home" "$HOME"/.codex
+	fi
+fi
+
 log_start 'linking skills'
 mkdir -p "$HOME"/.agents/skills
 _ln "$script_dir"/../config/skills/* "$HOME"/.agents/skills
