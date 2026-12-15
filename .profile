@@ -57,6 +57,9 @@ if [[ "$OSTYPE" == darwin* ]]; then
 	# Disable Homebrew cleanup after installation
 	export HOMEBREW_NO_INSTALL_CLEANUP='true'
 
+	# Upgrade these self-updating casks with `brew upgrade` because their built-in updaters are off
+	export HOMEBREW_UPGRADE_GREEDY_CASKS='orca'
+
 	if [ -x /opt/homebrew/bin/brew ]; then
 		eval "$(/opt/homebrew/bin/brew shellenv)"
 	fi

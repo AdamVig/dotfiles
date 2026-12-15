@@ -80,6 +80,7 @@ cask "meld" # Comparison tool for version control, files, and directories
 cask "microsoft-edge"
 cask "motu-m-series" # Driver for Motu audio interface
 cask "nextcloud"
+cask "stablyai/orca/orca" # Agent workspace
 cask "rectangle"
 cask "slack" # Messaging
 cask "spotify"
