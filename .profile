@@ -1,11 +1,13 @@
 # shellcheck shell=bash
 # For login shells and graphical applications. Intended to be sourced. Must be compatible with Bash.
 
+# Moves the directory to the front if already present, since login shells' `path_helper` puts system directories first
 prepend_path() {
-  if [[ "$PATH" != *"$1"* ]]; then
-    # https://unix.stackexchange.com/a/415028/288259
-    PATH="$1${PATH:+:${PATH}}"
-  fi
+  local rest=":$PATH:"
+  rest="${rest//":$1:"/:}"
+  rest="${rest#:}"
+  rest="${rest%:}"
+  PATH="$1${rest:+:$rest}"
 }
 
 append_path() {
