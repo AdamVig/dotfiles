@@ -159,6 +159,9 @@ export NODE_REPL_HISTORY="${XDG_CACHE_HOME:-$HOME/.cache}"/node_repl_history
 # Prevent Backblaze B2 from storing account info in home directory
 export B2_ACCOUNT_INFO="${XDG_CONFIG_HOME:-$HOME/.config}"/b2_account_info
 
+# Prevent ADB from storing data in home directory
+export ANDROID_USER_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"/android
+
 # Prevent Rush from storing data in home directory
 export RUSH_GLOBAL_FOLDER="${XDG_DATA_HOME:-$HOME/.local/share}"/rush
 
