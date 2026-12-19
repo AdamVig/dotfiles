@@ -177,6 +177,12 @@ export FNM_DIR="${XDG_DATA_HOME:-$HOME/.local/share}"/fnm
 # Prevent Mage from storing data in home directory
 export MAGEFILE_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}"/magefile
 
+# Prevent Python from storing history in home directory
+export PYTHON_HISTORY="${XDG_DATA_HOME:-$HOME/.local/share}"/python/history
+
+# Prevent SQLite from storing history in home directory
+export SQLITE_HISTORY="${XDG_DATA_HOME:-$HOME/.local/share}"/sqlite/history
+
 # Prevent rustup from creating ~/.rustup
 export RUSTUP_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"/rustup
 
