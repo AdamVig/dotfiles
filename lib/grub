@@ -47,6 +47,12 @@ request_sudo install --owner=root --group=root --mode=755 \
 log_end
 
 if ! is_laptop; then
+	log_start 'skipping sample-rate readback on Kanto ORA speakers'
+	request_sudo install -D --owner=root --group=root --mode=644 \
+		"$script_dir"/../config/grub-kanto-ora.cfg \
+		/etc/default/grub.d/dotfiles-kanto-ora.cfg
+	log_end
+
 	log_start 'keeping the monitor connected while the KVM is switched away'
 	connector_paths=()
 	for status_path in /sys/class/drm/card*-*/status; do
