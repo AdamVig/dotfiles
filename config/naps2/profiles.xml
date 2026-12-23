@@ -86,4 +86,44 @@
     <FlipDuplexedPages>false</FlipDuplexedPages>
     <KeyValueOptions xsi:nil="true" />
   </ScanProfile>
+  <ScanProfile>
+    <Version>2</Version>
+    <DriverName>escl</DriverName>
+    <DisplayName>Artwork</DisplayName>
+    <IconID>0</IconID>
+    <MaxQuality>true</MaxQuality>
+    <IsDefault>false</IsDefault>
+    <UseNativeUI>false</UseNativeUI>
+    <AfterScanScale>OneToOne</AfterScanScale>
+    <Brightness>0</Brightness>
+    <Contrast>0</Contrast>
+    <BitDepth>C24Bit</BitDepth>
+    <PageAlign>Right</PageAlign>
+    <PageSize>Letter</PageSize>
+    <Resolution>Dpi600</Resolution>
+    <PaperSource>Glass</PaperSource>
+    <EnableAutoSave>false</EnableAutoSave>
+    <AutoSaveSettings xsi:nil="true" />
+    <Quality>85</Quality>
+    <AutoDeskew>false</AutoDeskew>
+    <AutoCrop>false</AutoCrop>
+    <DocumentCorrection>false</DocumentCorrection>
+    <RotateDegrees>0</RotateDegrees>
+    <BrightnessContrastAfterScan>true</BrightnessContrastAfterScan>
+    <ForcePageSize>false</ForcePageSize>
+    <ForcePageSizeCrop>false</ForcePageSizeCrop>
+    <TwainImpl>Default</TwainImpl>
+    <TwainProgress>false</TwainProgress>
+    <AppleImpl>Default</AppleImpl>
+    <ExcludeBlankPages>false</ExcludeBlankPages>
+    <BlankPageWhiteThreshold>70</BlankPageWhiteThreshold>
+    <BlankPageCoverageThreshold>25</BlankPageCoverageThreshold>
+    <WiaOffsetWidth>false</WiaOffsetWidth>
+    <WiaRetryOnFailure>false</WiaRetryOnFailure>
+    <WiaDelayBetweenScans>false</WiaDelayBetweenScans>
+    <WiaDelayBetweenScansSeconds>2</WiaDelayBetweenScansSeconds>
+    <WiaVersion>Default</WiaVersion>
+    <FlipDuplexedPages>false</FlipDuplexedPages>
+    <KeyValueOptions xsi:nil="true" />
+  </ScanProfile>
 </ArrayOfScanProfile>
