@@ -4,7 +4,7 @@ alias b='bat'
 alias gs='gh stack'
 
 nr() {
-	node --run "${1-listing all scripts}" -- "${@:2}"
+	node --run "${1}" -- "${@:2}"
 }
 
 alias glb="log-branch-commits"
